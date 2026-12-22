@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f8;
+  --surface: #ffffff;
+  --surface-alt: #e3e8f5;
+  --text: #1e2436;
+  --dim: #5b6478;
+  --border: #d3daea;
+  --accent: #3730a3;
+  --on-accent: #ffffff;
+  --amber: #d97706;
+  --good: #15803d;
+  --good-bg: #e7f6ec;
+  --bad: #dc2626;
+  --bad-bg: #fdecec;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141f;
+    --surface: #1c1f2e;
+    --surface-alt: #262a3f;
+    --text: #eceef6;
+    --dim: #a3a9bf;
+    --border: #333850;
+    --accent: #818cf8;
+    --on-accent: #14162a;
+    --amber: #fbbf24;
+    --good: #4ade80;
+    --good-bg: #173324;
+    --bad: #f87171;
+    --bad-bg: #3a1d22;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+.font-serif-display {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+/* Ruled index-card lines for flashcard faces. */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in srgb, var(--border) 65%, transparent) 31px,
+    color-mix(in srgb, var(--border) 65%, transparent) 32px
+  );
+}
+
+@keyframes flip-in {
+  from { transform: rotateX(72deg); opacity: 0.35; }
+  to { transform: rotateX(0deg); opacity: 1; }
+}
+.flip-in {
+  animation: flip-in 260ms ease-out;
+  transform-origin: center top;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-in { animation: none; }
+}
